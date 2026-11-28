@@ -3,7 +3,7 @@ import { load, save } from './store.js'
 import { completeTask, createTask, nextId } from './task.js'
 import { parseDue } from './dates.js'
 import { applyFilter } from './filters.js'
-import { parsePriority } from './priority.js'
+import { byPriority, parsePriority } from './priority.js'
 import { renderList } from './render.js'
 
 const [command, ...rest] = process.argv.slice(2)
@@ -47,7 +47,7 @@ try {
     }
     case 'list':
     case undefined:
-      console.log(renderList(applyFilter(tasks, words[0])))
+      console.log(renderList(applyFilter(tasks, words[0]).sort(byPriority)))
       break
     default:
       fail(`Unknown command: ${command}`)
