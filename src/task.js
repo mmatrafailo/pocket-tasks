@@ -1,8 +1,8 @@
 // A task is a plain object so the store can write it as JSON without a mapping layer.
-export function createTask(id, title) {
+export function createTask(id, title, { due = null } = {}) {
   const clean = String(title ?? '').trim()
   if (!clean) throw new Error('A task needs a title')
-  return { id, title: clean, done: false, created: new Date().toISOString() }
+  return { id, title: clean, done: false, due, created: new Date().toISOString() }
 }
 
 export function completeTask(task) {
