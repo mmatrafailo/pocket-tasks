@@ -3,6 +3,7 @@ import { load, save } from './store.js'
 import { completeTask, createTask, nextId } from './task.js'
 import { parseDue } from './dates.js'
 import { applyFilter } from './filters.js'
+import { parsePriority } from './priority.js'
 import { renderList } from './render.js'
 
 const [command, ...rest] = process.argv.slice(2)
@@ -29,7 +30,10 @@ const { flags, words } = parseFlags(rest)
 try {
   switch (command) {
     case 'add': {
-      const task = createTask(nextId(tasks), words.join(' '), { due: parseDue(flags.due) })
+      const task = createTask(nextId(tasks), words.join(' '), {
+        due: parseDue(flags.due),
+        priority: parsePriority(flags.priority),
+      })
       save([...tasks, task])
       console.log(`Added #${task.id}${task.due ? ` (due ${task.due})` : ''}`)
       break
